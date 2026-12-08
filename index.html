@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | นายวรากร แหวนมุข</title>
+
+  <!-- Bootstrap 5 + Icons + Google Font (Prompt) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-900: #0b2a5b;
+      --blue-800: #0d47a1;
+      --blue-700: #1565c0;
+      --blue-500: #1e88e5;
+      --blue-300: #64b5f6;
+      --blue-100: #e3f2fd;
+      --blue-50:  #f4f9ff;
+      --sidebar-w: 310px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--blue-50);
+      color: #26344d;
+    }
+
+    /* ---------- Sidebar Navbar ---------- */
+    .sidebar {
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-800) 55%, var(--blue-500) 100%);
+      color: #fff;
+      z-index: 1030;
+    }
+    .avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 600;
+      background: rgba(255,255,255,.12);
+      border: 4px solid rgba(255,255,255,.55);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { font-weight: 600; font-size: 1.35rem; margin-bottom: .15rem; }
+    .profile-role { font-weight: 300; color: var(--blue-100); font-size: .95rem; }
+
+    .sidebar .nav-link {
+      color: rgba(255,255,255,.8);
+      border-radius: 10px;
+      padding: .55rem .9rem;
+      display: flex; align-items: center; gap: .7rem;
+      transition: all .2s;
+    }
+    .sidebar .nav-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+    .sidebar .nav-link.active { background: #fff; color: var(--blue-800); font-weight: 500; }
+
+    .contact-list { list-style: none; padding: 0; margin: 0; font-size: .88rem; }
+    .contact-list li { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .6rem; color: var(--blue-100); }
+    .contact-list i { color: var(--blue-300); font-size: 1rem; }
+    .contact-list a { color: inherit; text-decoration: none; word-break: break-all; }
+    .contact-list a:hover { color: #fff; text-decoration: underline; }
+
+    .social a {
+      width: 38px; height: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: #fff; text-decoration: none;
+      transition: all .2s;
+    }
+    .social a:hover { background: #fff; color: var(--blue-700); transform: translateY(-3px); }
+
+    .sidebar hr { border-color: rgba(255,255,255,.25); opacity: 1; }
+
+    @media (min-width: 992px) {
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0;
+        width: var(--sidebar-w);
+        overflow-y: auto;
+        align-items: stretch;
+      }
+      .sidebar .container-fluid { flex-direction: column; align-items: stretch; padding: 2rem 1.5rem; }
+      .sidebar .navbar-collapse { flex-direction: column; align-items: stretch; flex-grow: 0; }
+      main { margin-left: var(--sidebar-w); }
+    }
+    @media (max-width: 991.98px) {
+      .sidebar .navbar-collapse { padding: 1rem 0 .5rem; }
+    }
+
+    /* ---------- Main content ---------- */
+    section { padding: 4rem 0 1rem; scroll-margin-top: 1rem; }
+    .section-title {
+      font-weight: 600; color: var(--blue-800);
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1.6rem;
+    }
+    .section-title i {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--blue-100); color: var(--blue-700);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .section-title::after {
+      content: ""; flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--blue-300), transparent);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      color: #fff; border-radius: 24px; padding: 2.5rem;
+      box-shadow: 0 14px 34px rgba(21,101,192,.28);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -60px; top: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(255,255,255,.1);
+    }
+    .hero h1 { font-weight: 700; }
+    .hero .lead { font-weight: 300; }
+
+    .card-soft {
+      background: #fff; border: 0; border-radius: 18px;
+      box-shadow: 0 6px 22px rgba(13,71,161,.08);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card-soft:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(13,71,161,.14); }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.8rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 2px; background: var(--blue-100);
+    }
+    .timeline-item { position: relative; margin-bottom: 1.4rem; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -1.8rem; top: 1.35rem;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; border: 4px solid var(--blue-500);
+    }
+    .badge-date {
+      background: var(--blue-100); color: var(--blue-800);
+      font-weight: 500; border-radius: 50rem; padding: .35rem .8rem; font-size: .8rem;
+    }
+    .company { color: var(--blue-700); font-weight: 500; }
+
+    /* Skills */
+    .progress { height: 9px; border-radius: 50rem; background: var(--blue-100); }
+    .progress-bar { background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); border-radius: 50rem; }
+    .skill-chip {
+      display: inline-block; margin: .25rem;
+      padding: .4rem .95rem; border-radius: 50rem;
+      background: var(--blue-100); color: var(--blue-800);
+      font-size: .85rem; font-weight: 500;
+    }
+
+    .stat { text-align: center; padding: 1.2rem; }
+    .stat .num { font-size: 2rem; font-weight: 700; color: var(--blue-700); line-height: 1; }
+    .stat .lbl { font-size: .85rem; color: #6b7a94; }
+
+    .project-icon {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-300));
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+
+    .btn-blue {
+      background: var(--blue-700); color: #fff; border: 0;
+      border-radius: 50rem; padding: .6rem 1.6rem;
+    }
+    .btn-blue:hover { background: var(--blue-800); color: #fff; }
+    .btn-outline-light-blue {
+      border: 2px solid rgba(255,255,255,.8); color: #fff;
+      border-radius: 50rem; padding: .5rem 1.5rem;
+    }
+    .btn-outline-light-blue:hover { background: #fff; color: var(--blue-700); }
+
+    footer { color: #7d8aa3; font-size: .85rem; padding: 2.5rem 0; }
+
+    @media print {
+      .sidebar .navbar-toggler, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#sideNav" data-bs-offset="80" tabindex="0">
+
+  <!-- ================= NAVBAR (ซ้ายมือ) ================= -->
+  <nav id="sideNav" class="navbar navbar-expand-lg navbar-dark sidebar sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-lg-none fw-semibold" href="#about">นายวรากร แหวนมุข</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+              aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+
+        <!-- โปรไฟล์ -->
+        <div class="text-center mb-3 mt-lg-0 mt-2">
+          <div class="avatar mx-auto mb-3">
+            <!-- ใส่รูปโปรไฟล์: <img src="profile.jpg" alt="โปรไฟล์"> -->
+            วร
+          </div>
+          <div class="profile-name">นายวรากร แหวนมุข</div>
+          <div class="profile-role">Full-Stack Web Developer</div>
+        </div>
+
+        <hr>
+
+        <!-- เมนู -->
+        <ul class="navbar-nav flex-column gap-1 mb-3">
+          <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-person"></i> เกี่ยวกับฉัน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience"><i class="bi bi-briefcase"></i> ประสบการณ์ทำงาน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education"><i class="bi bi-mortarboard"></i> การศึกษา</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills"><i class="bi bi-stars"></i> ทักษะ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects"><i class="bi bi-folder2-open"></i> ผลงาน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope"></i> ติดต่อ</a></li>
+        </ul>
+
+        <hr>
+
+        <!-- ข้อมูลส่วนตัว -->
+        <ul class="contact-list mb-3">
+          <li><i class="bi bi-envelope-fill"></i><a href="mailto:warakorn.wa@rmuti.ac.th">warakorn.wa@rmuti.ac.th</a></li>
+          <li><i class="bi bi-telephone-fill"></i><a href="tel:+66934575769">093-457-5769</a></li>
+          <li><i class="bi bi-geo-alt-fill"></i><span>นครราชสีมา, ประเทศไทย</span></li>
+          <li><i class="bi bi-person-badge-fill"></i><span>รหัสนักศึกษา 68152110372-2</span></li>
+          <li><i class="bi bi-calendar-heart-fill"></i><span>อายุ 20 ปี</span></li>
+          <li><i class="bi bi-translate"></i><span>ไทย (ภาษาแม่), อังกฤษ (ดี)</span></li>
+        </ul>
+
+        <div class="social d-flex justify-content-center gap-2 pb-2">
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Line"><i class="bi bi-chat-dots-fill"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= เนื้อหาหลัก ================= -->
+  <main>
+    <div class="container py-4 px-3 px-lg-5" style="max-width: 1000px;">
+
+      <!-- About -->
+      <section id="about" class="pt-lg-4">
+        <div class="hero">
+          <p class="mb-1 text-white-50">สวัสดีครับ 👋 ผมคือ</p>
+          <h1 class="display-5">นายวรากร แหวนมุข</h1>
+          <p class="lead mb-4">Full-Stack Web Developer ที่หลงใหลในการสร้างเว็บแอปพลิเคชัน<br class="d-none d-md-block">
+            ที่ใช้งานง่าย สวยงาม และตอบโจทย์ธุรกิจจริง</p>
+          <div class="d-flex flex-wrap gap-2 no-print">
+            <a href="#contact" class="btn btn-light rounded-pill px-4 text-primary fw-medium">ติดต่อฉัน</a>
+            <a href="#" onclick="window.print(); return false;" class="btn btn-outline-light-blue"><i class="bi bi-download me-1"></i> บันทึกเป็น PDF</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-md-3"><div class="card card-soft stat"><div class="num">5+</div><div class="lbl">ปีประสบการณ์</div></div></div>
+          <div class="col-6 col-md-3"><div class="card card-soft stat"><div class="num">40+</div><div class="lbl">โปรเจกต์สำเร็จ</div></div></div>
+          <div class="col-6 col-md-3"><div class="card card-soft stat"><div class="num">15+</div><div class="lbl">ลูกค้าที่ไว้วางใจ</div></div></div>
+          <div class="col-6 col-md-3"><div class="card card-soft stat"><div class="num">8</div><div class="lbl">ใบรับรอง</div></div></div>
+        </div>
+
+        <div class="card card-soft mt-4">
+          <div class="card-body p-4">
+            <h2 class="h5 section-title mb-3"><i class="bi bi-person"></i> เกี่ยวกับฉัน</h2>
+            <p class="mb-2">
+              นักพัฒนาเว็บที่มีประสบการณ์มากกว่า 5 ปี เชี่ยวชาญการพัฒนาทั้งฝั่ง Front-end และ Back-end
+              มีความสามารถในการวิเคราะห์ความต้องการ ออกแบบ UI/UX และพัฒนาระบบตั้งแต่ต้นจนถึงการ Deploy
+            </p>
+            <p class="mb-0">
+              ชอบเรียนรู้เทคโนโลยีใหม่ ๆ ทำงานเป็นทีมได้ดี และมุ่งมั่นส่งมอบงานที่มีคุณภาพตรงเวลา
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2 class="h4 section-title"><i class="bi bi-briefcase"></i> ประสบการณ์ทำงาน</h2>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="card card-soft"><div class="card-body p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div>
+                  <h3 class="h6 fw-semibold mb-0">Senior Web Developer</h3>
+                  <div class="company">บริษัท ดิจิทัล โซลูชัน จำกัด</div>
+                </div>
+                <span class="badge-date">2564 – ปัจจุบัน</span>
+              </div>
+              <ul class="mt-3 mb-0 text-secondary">
+                <li>พัฒนาและดูแลระบบ E-commerce ที่รองรับผู้ใช้งานกว่า 100,000 คน/เดือน</li>
+                <li>นำ Laravel + Vue.js มาปรับปรุงระบบเดิม ลดเวลาโหลดหน้าเว็บลง 45%</li>
+                <li>เป็น Mentor ให้นักพัฒนารุ่นน้องในทีม 4 คน</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="card card-soft"><div class="card-body p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div>
+                  <h3 class="h6 fw-semibold mb-0">Web Developer</h3>
+                  <div class="company">บริษัท เอเจนซี่ ครีเอทีฟ จำกัด</div>
+                </div>
+                <span class="badge-date">2561 – 2564</span>
+              </div>
+              <ul class="mt-3 mb-0 text-secondary">
+                <li>พัฒนาเว็บไซต์องค์กรและเว็บแอปให้ลูกค้ามากกว่า 20 ราย</li>
+                <li>ออกแบบ Responsive UI ด้วย Bootstrap และ JavaScript</li>
+                <li>เชื่อมต่อ REST API และระบบชำระเงินออนไลน์</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="card card-soft"><div class="card-body p-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div>
+                  <h3 class="h6 fw-semibold mb-0">Junior Developer (ฝึกงาน)</h3>
+                  <div class="company">บริษัท เทค สตาร์ท จำกัด</div>
+                </div>
+                <span class="badge-date">2560 – 2561</span>
+              </div>
+              <ul class="mt-3 mb-0 text-secondary">
+                <li>ช่วยพัฒนาฟีเจอร์ใหม่และแก้ไขบั๊กของระบบภายในองค์กร</li>
+              </ul>
+            </div></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <h2 class="h4 section-title"><i class="bi bi-mortarboard"></i> การศึกษา</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <span class="badge-date">2556 – 2560</span>
+              <h3 class="h6 fw-semibold mt-3 mb-1">วิศวกรรมศาสตรบัณฑิต (วิศวกรรมคอมพิวเตอร์)</h3>
+              <div class="company">มหาวิทยาลัยเทคโนโลยีสุรนารี</div>
+              <p class="text-secondary mb-0 mt-2 small">เกียรตินิยมอันดับ 2 | GPA 3.45</p>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <span class="badge-date">ใบรับรอง</span>
+              <h3 class="h6 fw-semibold mt-3 mb-2">Certificates</h3>
+              <ul class="text-secondary small mb-0">
+                <li>AWS Certified Cloud Practitioner</li>
+                <li>Meta Front-End Developer Professional</li>
+                <li>Google UX Design Certificate</li>
+              </ul>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <h2 class="h4 section-title"><i class="bi bi-stars"></i> ทักษะ</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <h3 class="h6 fw-semibold mb-3">ทักษะทางเทคนิค</h3>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1"><span>HTML / CSS / Bootstrap</span><span>95%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:95%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1"><span>JavaScript / TypeScript</span><span>90%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1"><span>PHP / Laravel</span><span>88%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:88%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1"><span>Vue.js / React</span><span>82%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:82%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between small mb-1"><span>MySQL / PostgreSQL</span><span>85%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <h3 class="h6 fw-semibold mb-3">เครื่องมือ & เทคโนโลยี</h3>
+              <span class="skill-chip">Git / GitHub</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">REST API</span>
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Figma</span>
+              <span class="skill-chip">Linux</span>
+              <span class="skill-chip">AWS</span>
+              <span class="skill-chip">CI/CD</span>
+              <span class="skill-chip">Tailwind CSS</span>
+
+              <h3 class="h6 fw-semibold mt-4 mb-3">ทักษะอื่น ๆ</h3>
+              <span class="skill-chip">การทำงานเป็นทีม</span>
+              <span class="skill-chip">การแก้ปัญหา</span>
+              <span class="skill-chip">การสื่อสาร</span>
+              <span class="skill-chip">Agile / Scrum</span>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="h4 section-title"><i class="bi bi-folder2-open"></i> ผลงาน</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <div class="project-icon mb-3"><i class="bi bi-cart3"></i></div>
+              <h3 class="h6 fw-semibold">ระบบร้านค้าออนไลน์</h3>
+              <p class="text-secondary small">ระบบ E-commerce ครบวงจร มีตะกร้าสินค้า ชำระเงินออนไลน์ และแดชบอร์ดผู้ดูแล</p>
+              <span class="skill-chip">Laravel</span><span class="skill-chip">Vue.js</span><span class="skill-chip">MySQL</span>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <div class="project-icon mb-3"><i class="bi bi-calendar-check"></i></div>
+              <h3 class="h6 fw-semibold">ระบบจองคิวออนไลน์</h3>
+              <p class="text-secondary small">เว็บแอปจองคิวสำหรับคลินิก พร้อมแจ้งเตือนผ่าน LINE และจัดการตารางแพทย์</p>
+              <span class="skill-chip">PHP</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">LINE API</span>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <div class="project-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+              <h3 class="h6 fw-semibold">แดชบอร์ดวิเคราะห์ยอดขาย</h3>
+              <p class="text-secondary small">แสดงผลข้อมูลแบบเรียลไทม์ด้วยกราฟโต้ตอบ ช่วยผู้บริหารตัดสินใจได้เร็วขึ้น</p>
+              <span class="skill-chip">React</span><span class="skill-chip">Chart.js</span><span class="skill-chip">Node.js</span>
+            </div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="card card-soft h-100"><div class="card-body p-4">
+              <div class="project-icon mb-3"><i class="bi bi-people"></i></div>
+              <h3 class="h6 fw-semibold">ระบบบริหารงานบุคคล (HR)</h3>
+              <p class="text-secondary small">จัดการข้อมูลพนักงาน ลางาน และเงินเดือน พร้อมระบบสิทธิ์การเข้าถึง</p>
+              <span class="skill-chip">Laravel</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">Docker</span>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2 class="h4 section-title"><i class="bi bi-envelope"></i> ติดต่อ</h2>
+        <div class="card card-soft"><div class="card-body p-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+              <p class="text-secondary">สนใจร่วมงานหรือมีโปรเจกต์ที่อยากคุยกัน ส่งข้อความมาได้เลยครับ</p>
+              <p class="mb-2"><i class="bi bi-envelope-fill text-primary me-2"></i>warakorn.wa@rmuti.ac.th</p>
+              <p class="mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>093-457-5769</p>
+              <p class="mb-0"><i class="bi bi-geo-alt-fill text-primary me-2"></i>นครราชสีมา, ประเทศไทย</p>
+            </div>
+            <div class="col-md-6">
+              <form onsubmit="event.preventDefault(); this.reset(); alert('ขอบคุณครับ! (ตัวอย่างฟอร์ม – ยังไม่ได้เชื่อมต่อ backend)');">
+                <div class="mb-2"><input type="text" class="form-control" placeholder="ชื่อของคุณ" required></div>
+                <div class="mb-2"><input type="email" class="form-control" placeholder="อีเมล" required></div>
+                <div class="mb-3"><textarea class="form-control" rows="3" placeholder="ข้อความ" required></textarea></div>
+                <button class="btn btn-blue" type="submit"><i class="bi bi-send me-1"></i> ส่งข้อความ</button>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <footer class="text-center">
+        © 2026 นายวรากร แหวนมุข | สร้างด้วย HTML & Bootstrap 5
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ปิดเมนูอัตโนมัติเมื่อกดลิงก์บนมือถือ
+    document.querySelectorAll('#navContent .nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var el = document.getElementById('navContent');
+        if (el.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(el).hide();
+      });
+    });
+  </script>
+</body>
+</html>
